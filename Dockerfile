@@ -2,8 +2,8 @@
 
 # Frontend static export is arch-independent. Build it on the native builder
 # platform so npm/esbuild never run under QEMU (avoids ETXTBSY / SIGILL flakes
-# on linux/arm64 Buildx). Pin Node 20 to match .nvmrc (not floating node:lts).
-FROM --platform=$BUILDPLATFORM node:20-alpine AS frontend-build
+# on linux/arm64 Buildx). Pin Node 24 to match .nvmrc (not floating node:lts).
+FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend-build
 
 # better-sqlite3 may be pulled via backend imports used by next.config.ts
 RUN apk add --no-cache python3 make g++
@@ -54,7 +54,7 @@ ENV NODE_ENV=production
 RUN npm run build
 
 # Backend must be built per-target (better-sqlite3 native module).
-FROM node:20-alpine AS backend-build
+FROM node:24-alpine AS backend-build
 RUN apk add --no-cache python3 make g++
 ENV npm_config_maxsockets=1 \
     npm_config_fetch_retries=5 \
@@ -79,7 +79,7 @@ RUN npm run build \
   && npm prune --omit=dev
 
 # Final image
-FROM node:20-alpine AS backend
+FROM node:24-alpine AS backend
 WORKDIR /app/backend
 RUN apk add --no-cache libstdc++
 COPY --from=backend-build /app/backend/dist /app/backend
