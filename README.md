@@ -27,7 +27,7 @@ Join codes are 8-character hex strings (dev uses `DEV`). Short guessable codes w
 
 ### Prerequisites
 
-- Node.js 22+ (or current LTS)
+- Node.js 24+ (current LTS)
 - Docker (optional)
 
 ### Install & run
