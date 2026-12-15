@@ -17,7 +17,7 @@
     "better-sqlite3": "^11.10.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "express-rate-limit": "^8.7.5",
+    "express-rate-limit": "^8.7.6",
     "imgproxy": "^1.4.1",
     "openai": "^4.89.0",
     "socket.io": "^4.8.4",
